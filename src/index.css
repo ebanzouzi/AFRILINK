@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  /* Couleurs exactes de l'image du rapport */
+  --color-primary: #0D5CA6;    /* Le Bleu Roi d'Afrilink */
+  --color-secondary: #C9A034;  /* Le Jaune Moutarde/Or d'EXPORT */
+  --color-neutral: #1E293B;
+}
