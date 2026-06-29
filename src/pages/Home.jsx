@@ -1,5 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useInView,
+  useScroll,
+  useTransform,
+  useSpring,
+} from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -104,11 +111,20 @@ function AnimatedCounter({ to, duration = 2000, suffix = "" }) {
    COMPOSANT PRINCIPAL
 ───────────────────────────────────────────── */
 function Home() {
-  const backgroundImages = [bgArtisanat1, bgCosmetique1, bgArtisanat2, bgCosmetique2];
+  const backgroundImages = [
+    bgArtisanat1,
+    bgCosmetique1,
+    bgArtisanat2,
+    bgCosmetique2,
+  ];
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
 
   // Typewriter
-  const words = ["l'Artisanat Congolais", "la Cosmétique Bio", "le Savoir-Faire Local"];
+  const words = [
+    "l'Artisanat Congolais",
+    "la Cosmétique Bio",
+    "le Savoir-Faire Local",
+  ];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -164,14 +180,34 @@ function Home() {
   }, [currentText, isDeleting, currentWordIndex]);
 
   const featuredProducts = [
-    { id: 1, name: "Huile de Karité Pure", price: "24.99", category: "Cosmétique", img: bgCosmetique1, badge: "Top Vente" },
-    { id: 2, name: "Poterie Terracotta Fine", price: "85.00", category: "Artisanat", img: bgArtisanat1, badge: "Unique" },
-    { id: 3, name: "Sérum Éclat Naturel", price: "39.99", category: "Cosmétique", img: bgCosmetique2, badge: "Nouveau" },
+    {
+      id: 1,
+      name: "Huile de Karité Pure",
+      price: "24.99",
+      category: "Cosmétique",
+      img: bgCosmetique1,
+      badge: "Top Vente",
+    },
+    {
+      id: 2,
+      name: "Poterie Terracotta Fine",
+      price: "85.00",
+      category: "Artisanat",
+      img: bgArtisanat1,
+      badge: "Unique",
+    },
+    {
+      id: 3,
+      name: "Sérum Éclat Naturel",
+      price: "39.99",
+      category: "Cosmétique",
+      img: bgCosmetique2,
+      badge: "Nouveau",
+    },
   ];
 
   return (
     <div className="bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-50 transition-colors duration-300 min-h-screen overflow-x-hidden">
-
       {/* ═══════════════════════════════════════════
           SECTION 1 : HERO AVEC DIAPORAMA + PARALLAX
       ═══════════════════════════════════════════ */}
@@ -192,7 +228,9 @@ function Home() {
               exit={{ opacity: 0 }}
               transition={{ duration: 1.4, ease: "easeInOut" }}
               className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${backgroundImages[currentBgIndex]})` }}
+              style={{
+                backgroundImage: `url(${backgroundImages[currentBgIndex]})`,
+              }}
             />
           </AnimatePresence>
           <div className="absolute inset-0 bg-white/20 dark:bg-zinc-950/40 backdrop-blur-[2px]" />
@@ -205,7 +243,10 @@ function Home() {
             <motion.button
               key={i}
               onClick={() => setCurrentBgIndex(i)}
-              animate={{ width: i === currentBgIndex ? 28 : 8, opacity: i === currentBgIndex ? 1 : 0.4 }}
+              animate={{
+                width: i === currentBgIndex ? 28 : 8,
+                opacity: i === currentBgIndex ? 1 : 0.4,
+              }}
               transition={{ duration: 0.35 }}
               className="h-2 rounded-full bg-white"
             />
@@ -239,7 +280,9 @@ function Home() {
               className="text-4xl md:text-6xl font-black tracking-tight leading-tight max-w-4xl"
             >
               Propulsez <br className="md:hidden" />
-              <span className="text-[--color-secondary] px-1">{currentText}</span>
+              <span className="text-[--color-secondary] px-1">
+                {currentText}
+              </span>
               <span className="border-r-4 border-slate-900 dark:border-white ml-1 animate-ping" />
               <br /> sur le Marché Mondial
             </motion.h1>
@@ -259,8 +302,9 @@ function Home() {
               custom={3}
               className="text-sm md:text-base text-slate-600 dark:text-zinc-400 max-w-xl leading-relaxed"
             >
-              Découvrez une sélection exclusive de cosmétiques naturels et d'œuvres d'art authentiques
-              "Made in Congo", livrés directement chez vous en Europe et aux USA par fret express.
+              Découvrez une sélection exclusive de cosmétiques naturels et
+              d'œuvres d'art authentiques "Made in Congo", livrés directement
+              chez vous en Europe et aux USA par fret express.
             </motion.p>
 
             {/* CTA */}
@@ -269,7 +313,10 @@ function Home() {
               custom={4}
               className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto"
             >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
                 <Link
                   to="/products"
                   className="btn btn-lg border-none bg-[--color-primary] hover:bg-[--color-primary]/90 text-white shadow-lg shadow-[--color-primary]/30 gap-2 w-full sm:w-auto px-8 transition-colors duration-300"
@@ -278,7 +325,11 @@ function Home() {
                   Explorer la Boutique
                   <motion.span
                     animate={{ x: [0, 4, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 1.4,
+                      ease: "easeInOut",
+                    }}
                   >
                     <ArrowRight className="w-4 h-4" />
                   </motion.span>
@@ -293,23 +344,43 @@ function Home() {
               className="stats shadow-xl mt-8 bg-white/70 dark:bg-zinc-900/50 backdrop-blur-md border border-slate-200 dark:border-zinc-800/60 grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-slate-200 dark:divide-zinc-800 w-full md:w-auto rounded-2xl"
             >
               {[
-                { title: "Coopératives", value: "100%", desc: "Partenaires Locaux" },
-                { title: "Livraison", value: "Express", desc: "Europe & USA via DHL", gold: true },
-                { title: "Paiement", value: "Sécurisé", desc: "Stripe & Mobile Money" },
+                {
+                  title: "Coopératives",
+                  value: "100%",
+                  desc: "Partenaires Locaux",
+                },
+                {
+                  title: "Livraison",
+                  value: "Express",
+                  desc: "Europe & USA via DHL",
+                  gold: true,
+                },
+                {
+                  title: "Paiement",
+                  value: "Sécurisé",
+                  desc: "Stripe & Mobile Money",
+                },
               ].map((stat, i) => (
                 <motion.div
                   key={i}
                   className="stat px-8 py-4 bg-transparent text-center"
-                  whileHover={{ backgroundColor: "rgba(255,255,255,0.05)", scale: 1.03 }}
+                  whileHover={{
+                    backgroundColor: "rgba(255,255,255,0.05)",
+                    scale: 1.03,
+                  }}
                   transition={{ duration: 0.2 }}
                 >
                   <div className="stat-title text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-zinc-400">
                     {stat.title}
                   </div>
-                  <div className={`stat-value text-2xl md:text-3xl font-black ${stat.gold ? "text-[--color-secondary]" : "text-slate-900 dark:text-white"}`}>
+                  <div
+                    className={`stat-value text-2xl md:text-3xl font-black ${stat.gold ? "text-[--color-secondary]" : "text-slate-900 dark:text-white"}`}
+                  >
                     {stat.value}
                   </div>
-                  <div className="stat-desc font-medium text-slate-500 dark:text-zinc-400">{stat.desc}</div>
+                  <div className="stat-desc font-medium text-slate-500 dark:text-zinc-400">
+                    {stat.desc}
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
@@ -340,7 +411,8 @@ function Home() {
             custom={1}
             className="text-slate-500 dark:text-zinc-400 mt-2 max-w-xl mx-auto text-sm md:text-base"
           >
-            Sélectionnées rigoureusement pour leur conformité aux standards internationaux d'exportation.
+            Sélectionnées rigoureusement pour leur conformité aux standards
+            internationaux d'exportation.
           </motion.p>
         </motion.div>
 
@@ -352,7 +424,10 @@ function Home() {
             initial="hidden"
             animate={filieresReveal.isInView ? "visible" : "hidden"}
             className="relative group rounded-3xl overflow-hidden shadow-xl h-96 bg-zinc-900 text-white cursor-pointer"
-            whileHover={{ scale: 1.02, boxShadow: "0 25px 50px -10px rgba(0,0,0,0.4)" }}
+            whileHover={{
+              scale: 1.02,
+              boxShadow: "0 25px 50px -10px rgba(0,0,0,0.4)",
+            }}
             transition={{ duration: 0.35 }}
           >
             <div
@@ -369,9 +444,12 @@ function Home() {
               <span className="bg-[--color-primary] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                 Filière Art
               </span>
-              <h3 className="text-2xl font-black">Artisanat d'Art & Mobilier</h3>
+              <h3 className="text-2xl font-black">
+                Artisanat d'Art & Mobilier
+              </h3>
               <p className="text-zinc-300 text-sm max-w-sm">
-                Créations uniques en bois précieux, vannerie traditionnelle et poteries travaillées à la main.
+                Créations uniques en bois précieux, vannerie traditionnelle et
+                poteries travaillées à la main.
               </p>
               <motion.div whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
                 <Link
@@ -391,7 +469,10 @@ function Home() {
             initial="hidden"
             animate={filieresReveal.isInView ? "visible" : "hidden"}
             className="relative group rounded-3xl overflow-hidden shadow-xl h-96 bg-zinc-900 text-white cursor-pointer"
-            whileHover={{ scale: 1.02, boxShadow: "0 25px 50px -10px rgba(0,0,0,0.4)" }}
+            whileHover={{
+              scale: 1.02,
+              boxShadow: "0 25px 50px -10px rgba(0,0,0,0.4)",
+            }}
             transition={{ duration: 0.35 }}
           >
             <div
@@ -408,9 +489,12 @@ function Home() {
               <span className="bg-emerald-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                 Filière Naturel
               </span>
-              <h3 className="text-2xl font-black">Cosmétiques Naturels & Bio</h3>
+              <h3 className="text-2xl font-black">
+                Cosmétiques Naturels & Bio
+              </h3>
               <p className="text-zinc-300 text-sm max-w-sm">
-                Soins d'exception formulés à base de ressources locales certifiées comme le beurre de karité sauvage.
+                Soins d'exception formulés à base de ressources locales
+                certifiées comme le beurre de karité sauvage.
               </p>
               <motion.div whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
                 <Link
@@ -452,10 +536,16 @@ function Home() {
                 custom={1}
                 className="text-slate-500 dark:text-zinc-400 mt-1 text-sm md:text-base"
               >
-                Un aperçu des trésors disponibles dans notre catalogue international.
+                Un aperçu des trésors disponibles dans notre catalogue
+                international.
               </motion.p>
             </div>
-            <motion.div variants={fadeUp} custom={2} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+            <motion.div
+              variants={fadeUp}
+              custom={2}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+            >
               <Link
                 to="/products"
                 className="btn btn-outline border-slate-300 dark:border-zinc-700 hover:bg-base-200 text-sm gap-2"
@@ -491,8 +581,14 @@ function Home() {
                   <motion.span
                     className="absolute top-4 left-4 bg-[--color-secondary] text-slate-900 text-xs font-black px-3 py-1 rounded-full shadow-md"
                     initial={{ scale: 0, opacity: 0 }}
-                    animate={produitsReveal.isInView ? { scale: 1, opacity: 1 } : {}}
-                    transition={{ delay: 0.3 + i * 0.12, type: "spring", stiffness: 200 }}
+                    animate={
+                      produitsReveal.isInView ? { scale: 1, opacity: 1 } : {}
+                    }
+                    transition={{
+                      delay: 0.3 + i * 0.12,
+                      type: "spring",
+                      stiffness: 200,
+                    }}
                   >
                     {product.badge}
                   </motion.span>
@@ -513,7 +609,10 @@ function Home() {
                     >
                       {product.price} €
                     </motion.span>
-                    <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }}>
+                    <motion.div
+                      whileHover={{ scale: 1.06 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
                       <Link
                         to="/products"
                         className="btn btn-sm btn-primary text-white border-none rounded-xl font-bold"
@@ -532,7 +631,7 @@ function Home() {
       {/* ═══════════════════════════════════════════
           STATS BLOC
       ═══════════════════════════════════════════ */}
-      <div ref={statsReveal.ref} className="flex justify-center w-full">
+      {/* <div ref={statsReveal.ref} className="flex justify-center w-full">
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -579,6 +678,148 @@ function Home() {
                 {stat.value}
               </div>
               <div className="stat-desc font-semibold text-slate-500 dark:text-zinc-400 mt-1">
+                {stat.desc}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div> */}
+      {/* <div ref={statsReveal.ref} className="flex justify-center w-full px-4">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate={statsReveal.isInView ? "visible" : "hidden"}
+          className="stats shadow-2xl mt-12 bg-white/75 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-zinc-800 rounded-3xl transition-all duration-300 w-full max-w-4xl"
+        >
+          {[
+            {
+              title: "Coopératives",
+              value: (
+                <>
+                  <AnimatedCounter to={100} suffix="%" />
+                </>
+              ),
+              desc: "Partenaires Locaux (GIAC)",
+              color: "text-slate-900 dark:text-white",
+              hoverColor: "group-hover:text-[--color-primary]",
+            },
+            {
+              title: "Producteurs Connectés",
+              value: (
+                <>
+                  +<AnimatedCounter to={250} duration={2500} />
+                </>
+              ),
+              desc: "Créateurs & GIE au Congo",
+              color: "text-[--color-secondary]",
+              hoverColor: "group-hover:text-[--color-secondary]",
+            },
+            {
+              title: "Objectif Export Année 1",
+              value: (
+                <>
+                  <AnimatedCounter to={15} suffix=" Ext." />
+                </>
+              ),
+              desc: "Pays Cibles (Europe/USA)",
+              color: "text-slate-900 dark:text-white",
+              hoverColor: "group-hover:text-emerald-500",
+            },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              className="stat px-6 sm:px-8 py-6 bg-transparent text-center group flex flex-col items-center justify-center"
+              custom={i}
+              variants={scaleIn}
+              initial="hidden"
+              animate={statsReveal.isInView ? "visible" : "hidden"}
+              whileHover={{ scale: 1.06 }}
+              transition={{ duration: 0.25 }}
+            >
+              <div
+                className={`stat-title text-xs uppercase tracking-widest font-bold text-slate-500 dark:text-zinc-400 ${stat.hoverColor} transition-colors`}
+              >
+                {stat.title}
+              </div>
+              <div
+                className={`stat-value ${stat.color} text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mt-1`}
+              >
+                {stat.value}
+              </div>
+              <div className="stat-desc font-semibold text-slate-500 dark:text-zinc-400 mt-1 text-xs sm:text-sm">
+                {stat.desc}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div> */}
+      <div ref={statsReveal.ref} className="flex justify-center w-full px-4">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate={statsReveal.isInView ? "visible" : undefined}
+          // ✅ FIX : Remplacement de 'stats' par 'flex flex-col sm:grid' pour supprimer les bugs de dimensions DaisyUI sur mobile
+          className="shadow-2xl mt-12 bg-white/75 dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 flex flex-col sm:grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-zinc-800 rounded-3xl transition-all duration-300 w-full max-w-4xl overflow-hidden"
+        >
+          {[
+            {
+              title: "Coopératives",
+              value: (
+                <>
+                  <AnimatedCounter to={100} suffix="%" />
+                </>
+              ),
+              desc: "Partenaires Locaux (GIAC)",
+              color: "text-slate-900 dark:text-white",
+              hoverColor: "group-hover:text-[--color-primary]",
+            },
+            {
+              title: "Producteurs Connectés",
+              value: (
+                <>
+                  +<AnimatedCounter to={250} duration={2500} />
+                </>
+              ),
+              desc: "Créateurs & GIE au Congo",
+              color: "text-[--color-secondary]",
+              hoverColor: "group-hover:text-[--color-secondary]",
+            },
+            {
+              title: "Objectif Export Année 1",
+              value: (
+                <>
+                  <AnimatedCounter to={15} suffix=" Ext." />
+                </>
+              ),
+              desc: "Pays Cibles (Europe/USA)",
+              color: "text-slate-900 dark:text-white",
+              hoverColor: "group-hover:text-emerald-500",
+            },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              // ✅ FIX : Remplacement de la classe brute 'stat' par un flexbox standard pour un comportement uniforme
+              className="px-6 sm:px-8 py-6 sm:py-8 bg-transparent text-center group flex flex-col items-center justify-center w-full min-h-[130px] sm:min-h-0"
+              custom={i}
+              variants={scaleIn}
+              initial="hidden"
+              animate={statsReveal.isInView ? "visible" : undefined}
+              whileHover={{ scale: 1.04 }}
+              transition={{ duration: 0.25 }}
+            >
+              <div
+                className={`text-xs uppercase tracking-widest font-bold text-slate-500 dark:text-zinc-400 ${stat.hoverColor} transition-colors`}
+              >
+                {stat.title}
+              </div>
+
+              <div
+                className={`${stat.color} text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mt-1`}
+              >
+                {stat.value}
+              </div>
+
+              <div className="font-semibold text-slate-500 dark:text-zinc-400 mt-1 text-xs sm:text-sm">
                 {stat.desc}
               </div>
             </motion.div>
@@ -637,7 +878,9 @@ function Home() {
                   <Icon className="w-8 h-8" />
                 </motion.div>
                 <h3 className="text-lg font-black">{item.title}</h3>
-                <p className="text-slate-500 dark:text-zinc-400 text-sm leading-relaxed">{item.desc}</p>
+                <p className="text-slate-500 dark:text-zinc-400 text-sm leading-relaxed">
+                  {item.desc}
+                </p>
               </motion.div>
             );
           })}

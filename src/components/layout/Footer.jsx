@@ -109,10 +109,10 @@ function Footer() {
           <div>
             <h4 className="footer-title">Entreprise</h4>
             <ul className="space-y-2 text-sm">
-              {["Accueil", "Boutique", "Partenariats", "Conditions"].map(
+              {["Accueil", "Boutique", "Paiements", "Conditions"].map(
                 (item) => (
                   <motion.li key={item} variants={linkHover} whileHover="hover">
-                    <Link to="/" className="flex items-center gap-2">
+                    <Link to={`/${item === "Boutique" ? "products" : "checkout"}`} className="flex items-center gap-2"> ²
                       <ArrowRight className="w-3 h-3" />
                       {item}
                     </Link>
